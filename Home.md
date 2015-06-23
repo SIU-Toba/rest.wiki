@@ -1,6 +1,6 @@
 # REST
 
-Esta librería permite servir APIs rest de forma simple pero estructurada. La misma no posee requisitos específicos de Toba y puede utilizarse de manera standalone en otros sistemas. Para las versiones de Toba 2.5 y 2.6 se encuentra ubicada en [php/lib/rest](https://repositorio.siu.edu.ar/svn/toba/trunk_versiones/2.6/php/lib/rest). En cambio, a partir de la versión 2.7 de Toba, la misma se encuentra dentro de la carpeta php/vendor/siu-toba/rest, haciendo referencia a [SIU-Toba/rest](https://github.com/SIU-Toba/rest) mediante el esquema de composer.
+Esta librería permite servir APIs rest de forma simple pero estructurada. La misma no posee requisitos específicos de Toba y puede utilizarse de manera standalone en otros sistemas. Para las versiones de Toba 2.5 y 2.6 se encuentra ubicada en [_php/lib/rest_](https://repositorio.siu.edu.ar/svn/toba/trunk_versiones/2.6/php/lib/rest). En cambio, a partir de la versión 2.7 de Toba, la misma se encuentra dentro de la carpeta _php/vendor/siu-toba/rest_, haciendo referencia a [SIU-Toba/rest](https://github.com/SIU-Toba/rest) mediante el esquema de composer.
 
 ## Creación de una API REST
 
@@ -9,7 +9,7 @@ La definición de una API REST se basa en convenciones y no requiere especificar
 ###Definición de Recursos
 
 Toda información que pueda ser nombrada es un Recurso, por ejemplo: documentos, imagenes, colecciones de otros recursos, tablas definidas en una base de datos, etc.
-Los recursos a publicar/compartir para un determinado proyecto deben indicarse mediante una clase PHP dentro de la carpeta /proyectos/nombre_proyecto/php/rest/. Por Ejemplo:
+Los recursos a publicar/compartir para un determinado proyecto deben indicarse mediante una clase PHP dentro de la carpeta _/proyectos/nombre_proyecto/php/rest/_. Por Ejemplo:
 
     php/rest/recurso_personas.php: se publica en  http://../rest/personas
     php/rest/personas/recurso_personas.php: se publica en  http://../rest/personas
@@ -86,8 +86,8 @@ class recurso_personas
 ```
 ###Sub APIs
 
-A partir de Toba 2.7 es posible agrupar recursos en subcarpetas dentro de /rest/, con **hasta dos niveles** de profundidad, permitiendo asi, definir sub APIs y lograr una mejor división semántica que facilite la aplicación de distintas configuraciones según el caso. Además estas subcarpetas sirven de prefijo de acceso en la URL, por ejemplo /personas/deportes/. 
+A partir de Toba 2.7 es posible agrupar recursos en subcarpetas dentro de _/rest/_, con **hasta dos niveles** de profundidad, permitiendo asi, definir sub APIs y lograr una mejor división semántica que facilite la aplicación de distintas configuraciones según el caso. Además estas subcarpetas sirven de prefijo de acceso en la URL, por ejemplo _/personas/deportes/_. 
 
-Por ejemplo, una API que brinda servicios al usuario actual, puede tener las subdivisiones 'admin' y 'me'. Para esto se deberá crear una carpeta /rest/me y /rest/admin sin ningún recurso dentro. Si se quieren conocer las mascotas del usuario actual, se debe crear un recurso 'mascotas' en /rest/me/mascotas/recurso_mascotas.php y luego, se podrá acceder por medio de la url /rest/me/mascotas. La alternativa, mas compleja, sin utilizar sub APIs, es accediendo a /rest/usuarios/{usuario_actual}/mascotas.
+Por ejemplo, una API que brinda servicios al usuario actual, puede tener las subdivisiones 'admin' y 'me'. Para esto se deberá crear una carpeta _/rest/me_ y _/rest/admin_ sin ningún recurso dentro. Si se quieren conocer las mascotas del usuario actual, se debe crear un recurso 'mascotas' en _/rest/me/mascotas/recurso_mascotas.php_ y luego, se podrá acceder por medio de la url _/rest/me/mascotas_. La alternativa, mas compleja, sin utilizar sub APIs, es accediendo a _/rest/usuarios/{usuario_actual}/mascotas_.
 
 
