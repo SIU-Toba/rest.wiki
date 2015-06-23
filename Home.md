@@ -94,4 +94,4 @@ Por ejemplo, una API que brinda servicios al usuario actual, puede tener las sub
 ver [**testing de REST**](https://github.com/SIU-Toba/rest/wiki/Testing)
 
 #Uso standalone
-ver [**Uso libreria REST standalone**](https://github.com/SIU-Toba/rest/wiki/Uso-standalone)
+ver [**Uso de la libreria REST standalone**](https://github.com/SIU-Toba/rest/wiki/Uso-standalone)
