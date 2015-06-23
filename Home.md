@@ -91,5 +91,5 @@ A partir de Toba 2.7 es posible agrupar recursos en subcarpetas dentro de _/rest
 Por ejemplo, una API que brinda servicios al usuario actual, puede tener las subdivisiones 'admin' y 'me'. Para esto se deberá crear una carpeta _/rest/me_ y _/rest/admin_ sin ningún recurso dentro. Si se quieren conocer las mascotas del usuario actual, se debe crear un recurso 'mascotas' en _/rest/me/mascotas/recurso_mascotas.php_ y luego, se podrá acceder por medio de la url _/rest/me/mascotas_. La alternativa, mas compleja, sin utilizar sub APIs, es accediendo a _/rest/usuarios/{usuario_actual}/mascotas_.
 
 #Testing
-ver [testing de REST](https://github.com/SIU-Toba/rest/wiki/Testing)
+ver [**testing de REST**](https://github.com/SIU-Toba/rest/wiki/Testing)
 
