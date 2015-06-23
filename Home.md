@@ -93,3 +93,5 @@ Por ejemplo, una API que brinda servicios al usuario actual, puede tener las sub
 #Testing
 ver [**testing de REST**](https://github.com/SIU-Toba/rest/wiki/Testing)
 
+#Uso standalone
+ver [**Uso libreria REST standalone**](https://github.com/SIU-Toba/rest/wiki/Uso-standalone)
