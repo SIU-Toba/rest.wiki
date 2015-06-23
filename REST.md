@@ -86,7 +86,7 @@ class recurso_personas
 ```
 ###Sub APIs
 
-A partir de Toba 2.7 es posible agrupar recursos en subcarpetas dentro de /rest/ **hasta en dos niveles**, permitiendo definir sub APIs y lograr una mejor división semántica que facilite la aplicación de distintas configuraciones según el caso. Además estas subcarpetas sirven de prefijo de acceso en la URL, por ejemplo /personas/deportes/. 
+A partir de Toba 2.7 es posible agrupar recursos en subcarpetas dentro de /rest/, con **hasta dos niveles** de profundidad, permitiendo asi, definir sub APIs y lograr una mejor división semántica que facilite la aplicación de distintas configuraciones según el caso. Además estas subcarpetas sirven de prefijo de acceso en la URL, por ejemplo /personas/deportes/. 
 
-Por ejemplo, una API que brinda servicios al usuario actual, puede tener las subdivisiones 'admin' y 'me'. Para esto se deberá crear una carpeta /rest/me y /rest/admin sin ningún recurso dentro, allí sólo se podrán colocar otras carpetas. Si se quieren conocer las mascotas del usuario actual, se debe crear un recurso 'mascotas' en /rest/me/mascotas/recurso_mascotas.php, luego, se podrá acceder por medio de la url /rest/me/mascotas. La alternativa, mas compleja, sin usar sub apis, es accediendo a /rest/usuarios/{usuario_actual}/mascotas.
+Por ejemplo, una API que brinda servicios al usuario actual, puede tener las subdivisiones 'admin' y 'me'. Para esto se deberá crear una carpeta /rest/me y /rest/admin sin ningún recurso dentro. Si se quieren conocer las mascotas del usuario actual, se debe crear un recurso 'mascotas' en /rest/me/mascotas/recurso_mascotas.php y luego, se podrá acceder por medio de la url /rest/me/mascotas. La alternativa, mas compleja, sin utilizar sub APIs, es accediendo a /rest/usuarios/{usuario_actual}/mascotas.
 
