@@ -22,3 +22,65 @@ Cada acceso al recurso tiene asociado un método en la clase del mismo, recibien
     function get($id) equivale a GET /rest/{id}: retorna un recurso puntual
     function delete($id) equivale a DELETE /rest/{id}: elimina un recurso puntual
     function put($id) equivale a PUT /rest/{id}: modifica parte de los atributos del recuso 
+
+``` php
+<?php
+class recurso_personas
+{
+
+    function get($id_persona)
+    {
+        $modelo = new modelo_persona($id_persona);
+        $fila = $modelo->get_datos();
+        rest::response()->get($fila);        
+    }
+
+    function delete($id_persona)
+    {
+        $modelo = new modelo_persona($id_persona);
+        $ok = $modelo->delete();
+        $errores = array();
+        if (!$ok) {
+            rest::response()->not_found();
+        } else {
+            rest::response()->delete($errores);
+        }
+    }
+
+    function put($id_persona)
+    {
+        $datos = rest::request()->get_body_json();
+        $modelo = new modelo_persona($id_persona);
+        $ok = $modelo->update($datos);
+        if (!$ok) {
+            rest::response()->not_found();
+        } else {
+            rest::response()->put();
+        }
+    }
+}
+```
+Para los casos en los que se requiera recuperar un conjunto de recursos o dar de alta un recurso en particular, se utiliza el sufijo list (para hacer referencia que es sobre la lista de valores y no sobre uno puntual):
+
+    function get_list() equivale a GET /rest: retorna el recurso como un conjunto
+    function post_list($id) equivale a POST /rest: da de alta un nuevo recurso
+
+``` php
+<?php
+class recurso_personas
+{
+
+    function post_list()
+    {
+        $datos = rest::request()->get_body_json();
+        $nuevo = modelo_persona::insert($datos);
+        $fila = array('id' => $nuevo);
+        rest::response()->post($fila);
+    }
+
+    function get_list()
+    {
+        $personas = modelo_persona::get_personas($where);
+        rest::response()->get($personas);
+    }
+```
