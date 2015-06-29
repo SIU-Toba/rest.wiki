@@ -41,5 +41,5 @@ Se deben proveer algunas dependencias para configurar y adaptar la librería. Po
     });
 
 
-    $app->run(); //le damos control
+    $app->procesar(); //le damos control
 ```
