@@ -2,7 +2,7 @@
 
 ## Instalación
 
-composer require siu-toba/rest
+```composer require siu-toba/rest```
 
 Se deben proveer algunas dependencias para configurar y adaptar la librería. Por ejemplo:
 ``` php
