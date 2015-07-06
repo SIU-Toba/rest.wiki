@@ -46,5 +46,81 @@ Hay 3 tipos de parámetros en una API.
  * **@response_type** el tipo de la respuesta. Puede ser un tipo simple, o si es un arreglo (el formato de Swagger es: **array {"$ref":"[ID_Modelo]"}**)
  * **@errors** se utiliza para indicar los distintos estados y descripciones de la respuesta. Si denomina errors porque asi lo era en la versión anterior de Swagger pero se utilizan para indicar también los casos de éxito.
 
+##Modelos
+
+Para proveer modelos las clases tienen que implementar **\rest\lib\modelable** (extender de dicha clase es opcional, solo se provee a fines documentativos). La misma tiene solo un metodo _get_modelos() que debe retornar un arreglo de los modelos de la clase. El id de cada uno es la llave del arreglo, y con el mismo se deben referenciar desde las anotaciones.
+
+El modelo se construye con los campos del lado izquierdo, y pueden contener un arreglo con mayor detalle. Por defecto el tipo es string y es todo lo que se necesita para hacer un modelo básico.
+
+Los tipos de datos y campos posibles estan definidos en la [documentación de swagger](https://github.com/wordnik/swagger-core/wiki/Datatypes), y la librería solo los convierte a JSON, salvo que estén reservados.
+
+
+##Funcion de mapeo y validación
+
+El modelo puede utilizarse con rest_hydratador para asegurarse que siempre se retorna un objeto que respeta la documentación. Para esto se le entrega la especificación y el recordset de la base de datos que desea validarse. Además se pueden agregar reglas al modelo para mapear y trasnformar los campos.
+
+```php
+ rest_hidratador::hidratar([Modelo], $recorset_bd);
+```
+
+Los campos reservados son
+ * _mapeo: el valor del campo se toma de la columna _mapeo.
+ * _compuesto: el valor del campo es un subarreglo que se calcula recursivamente con dicha especificacion.
+ * _id: la fila que no se debe repetir, se usa al agrupar filas con el mismo id, se agrupan segun las columas _agrupado.
+ * _agrupado: si la columna tiene este atributo se agrupan los valores de la misma entre filas que compartan la columna _id.
+
+##Ejemplos
+		
+```php
+'Curso' => array(
+        'id_curso_externo'=> array('_mapeo' => 'curso'),
+        'nombre' => array(),
+        'estado' => array('enum' => array('A', 'B')),
+        'id_plataforma' => array('_mapeo' => 'sistema'),
+        'comisiones' => array('type'=> 'array', 'items'=> array('type'=> 'Comision')),
+),
+
+'Comision' => array(
+	"comision"          => array('type' => 'integer'),
+	"nombre",
+	"catedra"    => array('_mapeo' => "nombre_catedra"),
+
+	"modalidades"  => array('_mapeo' => "nombre_modalidad",
+	                        "type"   => "array", "items" => array("\$ref" => "string")
+	),
+	"turno"             => array('_compuesto' =>
+		                             array('turno'        => array(),
+		                                   "nombre" => array('_mapeo' => "nombre_turno"))
+	),
+	'ubicacion'         => array('_compuesto' =>
+		                             array('ubicacion'        => array(),
+		                                   'nombre_ubicacion' => array('_mapeo' => "nombre"))
+	),
+	'actividad'         => array('_compuesto' => array(
+		'codigo' => array('_mapeo' => "codigo_actividad"),
+		'nombre' => array('_mapeo' => "nombre_actividad"))
+	),
+
+	'periodo_lectivo'   => array('_compuesto' => array(
+		'periodo_lectivo',
+		'nombre' => array('_mapeo' => "nombre_periodo"),
+	)
+	),
+),
+);
+
+'Agrupacion' => array(
+'comision' => array('_id'),
+'horarios' => array('_agrupado', '_compuesto' =>
+					array('dia'    => array('_mapeo' => 'horario_dia'),
+						  'inicio' => array('_mapeo' => 'horario_inicio'),
+						  'fin'    => array('_mapeo' => 'horario_fin')
+					),
+				)
+)
+
+//Esto mapea [comision1; horario1], [comision1; horario2], [comision1; horario3] a: [comision1; [horario1, horario2, horario3]]
+
+```
 
 
