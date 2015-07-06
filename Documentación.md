@@ -1,6 +1,6 @@
 #Documentación de APIs REST
 
-La documentación se genera en base a los annotations del código y el método _get_modelos() de cada clase. Los modelos se utilizan para definir tipos de datos compuestos (Persona, Docente, Recibo, etc) y luego pueden referenciarse desde las anotaciones de cada método. Por ejemplo, para indicar que el método get_list() de la clase recurso_personas retorna una lista de **Persona**, o para indicar el formato del objeto que espera el método post_list() es una **Persona**.
+La documentación se genera en base a los annotations del código y el método _get_modelos() de cada clase. Los modelos se utilizan para definir tipos de datos compuestos (Persona, Docente, Recibo, etc.) y luego pueden referenciarse desde las anotaciones de cada método. Por ejemplo, para indicar que el método get_list() de la clase recurso_personas retorna una lista de **Persona**, o para indicar el formato del objeto que espera el método post_list() es una **Persona**.
 
 ##Anotaciones de los métodos
 
@@ -22,9 +22,9 @@ A continuación se muestra un método anotado de ejemplo y se detallan los tipos
      *     comienza_con| termina_con]
      *	
      * @summary       Lista de Cursos
-     * @response_type array {"$ref":"Curso"}
-     * @errors 200 Exito
-     * @errors 400 Error en los parámetros
+     * @responses 200 array {"$ref":"Curso"} Arreglo de cursos
+     * @responses 200 Exito
+     * @responses 400 Error en los parámetros
      */
 	function get_list()
 
@@ -43,14 +43,13 @@ Hay 3 tipos de parámetros en una API.
 
  * **@notes** se utiliza para documentar comentarios destinados a los consumidores de la API
  * **@summary** una descripción breve que se muestra en el listado global de lo métodos junto a cada uno.
- * **@response_type** el tipo de la respuesta. Puede ser un tipo simple, o si es un arreglo (el formato de Swagger es: **array {"$ref":"[ID_Modelo]"}**)
- * **@errors** se utiliza para indicar los distintos estados y descripciones de la respuesta. Si denomina errors porque asi lo era en la versión anterior de Swagger pero se utilizan para indicar también los casos de éxito.
+ * **@responses** se utiliza para indicar los distintos estados y descripciones de la respuesta. Ademas se puede indicar el tipo de la respuesta. Puede ser un tipo simple, o si es un arreglo (el formato de Swagger es: **array {"$ref":"[ID_Modelo]"}**)
 
 ##Modelos
 
 Para proveer modelos las clases tienen que implementar **\rest\lib\modelable** (extender de dicha clase es opcional, solo se provee a fines documentativos). La misma tiene solo un metodo _get_modelos() que debe retornar un arreglo de los modelos de la clase. El id de cada uno es la llave del arreglo, y con el mismo se deben referenciar desde las anotaciones.
 
-El modelo se construye con los campos del lado izquierdo, y pueden contener un arreglo con mayor detalle. Por defecto el tipo es string y es todo lo que se necesita para hacer un modelo básico.
+El modelo se construye con los campos del lado izquierdo, y pueden contener un arreglo con mayor detalle. Se debe indicar de forma explícita todos los tipos de los campos.
 
 Los tipos de datos y campos posibles estan definidos en la [documentación de swagger](https://github.com/wordnik/swagger-core/wiki/Datatypes), y la librería solo los convierte a JSON, salvo que estén reservados.
 
@@ -74,7 +73,7 @@ Los campos reservados son
 ```php
 'Curso' => array(
         'id_curso_externo'=> array('_mapeo' => 'curso'),
-        'nombre' => array(),
+        'nombre' => array('type' => 'string'),
         'estado' => array('enum' => array('A', 'B')),
         'id_plataforma' => array('_mapeo' => 'sistema'),
         'comisiones' => array('type'=> 'array', 'items'=> array('type'=> 'Comision')),
@@ -82,7 +81,7 @@ Los campos reservados son
 
 'Comision' => array(
 	"comision"          => array('type' => 'integer'),
-	"nombre",
+	"nombre"     => array('type' => 'string'),
 	"catedra"    => array('_mapeo' => "nombre_catedra"),
 
 	"modalidades"  => array('_mapeo' => "nombre_modalidad",
@@ -122,5 +121,3 @@ Los campos reservados son
 //Esto mapea [comision1; horario1], [comision1; horario2], [comision1; horario3] a: [comision1; [horario1, horario2, horario3]]
 
 ```
-
-
