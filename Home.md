@@ -1,3 +1,7 @@
 # REST
 
-Esta librería permite servir APIs rest de forma simple pero estructurada. La misma no posee requisitos específicos de Toba y puede utilizarse de manera standalone en otros sistemas. Para las versiones de Toba 2.5 y 2.6 se encuentra ubicada en [_php/lib/rest_](https://repositorio.siu.edu.ar/svn/toba/trunk_versiones/2.6/php/lib/rest). En cambio, a partir de la versión 2.7 de Toba, la misma se encuentra dentro de la carpeta _php/vendor/siu-toba/rest_, haciendo referencia a [SIU-Toba/rest](https://github.com/SIU-Toba/rest) mediante el esquema de composer. [Leer más](https://github.com/SIU-Toba/rest/)
+* [**Creación de una API REST**](https://github.com/SIU-Toba/rest)
+* [**Testing de APIs REST**](https://github.com/SIU-Toba/rest/wiki/Testing)
+* [**Documentación de APIs REST**](https://github.com/SIU-Toba/rest/wiki/Documentación)
+* [**Convenciones en la creación de APIs REST**](https://github.com/SIU-Toba/rest/wiki/Convenciones)
+* [**Uso de la libreria REST standalone**](https://github.com/SIU-Toba/rest/wiki/Uso-standalone)
