@@ -1,4 +1,4 @@
-# Testing
+# Testing de APIs REST
 
 El testeo automatizado se basa en la librería PHPUnit. Cada operación que desea testear puede tener sus particularidades y será necesario testearla de diferentes maneras. Es recomendable leer la referencia de PHPUnit para entener el funcionamiento básico. En particular, es importante comprender el funcionamiento de los **Test Doubles** o **Mocks**. [PHPUnit](http://phpunit.de/manual/current/en/index.html)
 
