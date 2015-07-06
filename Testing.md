@@ -38,9 +38,9 @@ phpunit -c test/php-unit.xml
 
 Ejemplo de toba_referencia
 
-[[Image(carpetas_test.png)]]
+![](https://github.com/SIU-Toba/rest/blob/master/docs/carpetas_test.png)
 
-== Testeo de APIs REST ==
+## Testeo de APIs REST
 
 Para las APIs de cada proyecto, se recomienda hacer un testeo end-to-end, ya que es el aspecto visible al usuario y es difícil de testear manualmente, independientemente de los testeos unitarios de las clases intervinientes. Por ejemplo, el testeo de un recurso de la API estará en:
 
