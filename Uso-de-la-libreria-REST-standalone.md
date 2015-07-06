@@ -1,4 +1,4 @@
-#Uso standalone
+#Uso de la libreria REST standalone
 
 ## Instalación
 
