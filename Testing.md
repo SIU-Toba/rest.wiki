@@ -79,7 +79,7 @@ Un ejemplo para testear un aspecto de GET /personas es el siguiente:
 	$this->assertArrayHasKey('fecha_nac', $personas[0]);
 ```
 
-Aquí se hace un pedido, se chequea que contenga al menos un registro, y se examina que el primero tenga seteados los campos esperados. Sería deseable contar con bases de prueba controladas, en las que puedan asumirse (y testear) más cosas sobre los datos, pero el manejo de las mismas queda a discreción de cada proyecto. De cualquier modo, un test de este estilo asegura que al menos se devuelven datos, y no hay por ejemplo una excepción o un formato inválido.
+Aquí se hace un pedido, se chequea que contenga al menos un registro y se examina que el primero tenga seteados los campos esperados. Sería deseable contar con bases de prueba controladas, en las que puedan asumirse (y testear) más cosas sobre los datos, pero el manejo de las mismas queda a discreción de cada proyecto. De cualquier modo, un test de este estilo asegura que al menos se devuelven datos, y no hay por ejemplo una excepción o un formato inválido.
 
 
 
