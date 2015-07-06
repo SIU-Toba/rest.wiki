@@ -7,11 +7,12 @@
 Se deben proveer algunas dependencias para configurar y adaptar la librería. Por ejemplo:
 ``` php
     $settings = array(
-        'path_controladores' => $path_controladores,
-        'url_api' => $url_base,
+        'path_controladores' => $path_controladores, // ubicacion de la carpeta que contiene los recursos
+        'url_api' => $url_base, // url donde se localizan los recursos
         'prefijo_api_docs' => 'api-docs',
-        'debug' => !$es_produccion,
-            'encoding' => 'latin1'
+        'debug' => 0|1, // Indica si es modo debug
+        'encoding' => 'latin1',
+        'api_version' => '1.0.0', // Version de la API, por defecto 1.0.0
     );
     $app = new SIUToba\rest\rest($settings);
 
