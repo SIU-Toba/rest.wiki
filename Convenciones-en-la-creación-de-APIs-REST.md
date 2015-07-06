@@ -56,10 +56,10 @@ Aquí, la problemática de Viaticos no tiene nada que ver con los bienes patrimo
   * Cambios en mensajes de error
 
 ##Testing
-Las APIs son una interface mas del sistema, aunque no son visuales, por lo tanto, no es posible probar uno a uno los recursos como si fueran operaciones y botones. Es necesario probar por código, para eso se utiliza PHPUnit, ver [Testing de APIs REST](https://github.com/SIU-Toba/rest/wiki/Testing).
+Las APIs son una interface mas del sistema, aunque no son visuales, por lo tanto, no es posible probar uno a uno los recursos como si fueran operaciones y botones. Es necesario probar por código, para eso se utiliza PHPUnit, ver [Testing de APIs REST](https://github.com/SIU-Toba/rest/wiki/Testing-de-APIs-REST).
 
 ##Documentación
-La consola `swagger` debería utilizarse para [documentación de recursos y parámetros](https://github.com/SIU-Toba/rest/wiki/Documentaci%C3%B3n). 
+La consola `swagger` debería utilizarse para [documentación de recursos y parámetros](https://github.com/SIU-Toba/rest/wiki/Documentaci%C3%B3n-de-APIs-REST). 
 
 
 
