@@ -41,16 +41,16 @@ Si el sistema cuenta con módulos grandes que no tienen relación entre si, se p
 Aquí, la problemática de Viaticos no tiene nada que ver con los bienes patrimoniales, como si fueran 2 API's distintas metidas en el mismo sistema.
 
 ##Versionado
- * Es un entero positivo (ej 1, 6, 800, etc). El número en sí **no tiene peso**, puede aumentar en una unidad y ser un cambio gigante o un simplemente un detalle menor.
+ * Vamos a utilizar el número de versión del proyecto (x.y.z) como versión de API
  * Es una buena práctica no consumir este número, salvo que sea estrictamente necesario. Por ejemplo, suponiendo que uno consume Pilaga, en lugar de tratar de acomodarse a toda versión posible de API de Pilaga (y poner 200 `ifs` por todo el sistema) se puede indicar el número de versión minima requerida.
 
- * Cosas que aumentan la versión:
+Lo siguiente **obliga** a sacar versiones de 2 digitos:
   * Nuevo recurso o cambio de nombre.
   * Cambio o agregado de parametros.
   * Cambio en los datos que retorna el recurso.
   * Resolución de bug que impacte en lo que retorna el recurso o las condiciones de error.
 
- * Cosas que NO aumentan la versión en si mismos:
+En cambio las siguientes modificaciones, si son permitidas en versiones menores (de 3 dígitos):
   * Refactoring interno (que no cambia lo anterior)
   * Cambios documentación
   * Cambios en mensajes de error
