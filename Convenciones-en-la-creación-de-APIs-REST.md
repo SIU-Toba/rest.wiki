@@ -19,7 +19,7 @@ archivo: /rest/solicitudes_alta_bienes/recurso_solicitudes_alta_bienes.php
 ```
 Si: /proyectos/450/versiones/25/cambios/10
 No: /cambios/450;25;10
-    (no se sabe que significa el parametro 450, 25 o 10, ni si puede ir al revez 25;10;450)
+    (no se sabe que significa el parametro 450, 25 o 10, ni si puede ir al reves 25;10;450)
 ```
  * Si los parámetros son elementos del mismo tipo (ej. un listado de **versiones**). Se pueden separar por coma en el querystring
 ```
