@@ -56,7 +56,7 @@ Los tipos de datos y campos posibles estan definidos en la [documentación de sw
 
 ##Funcion de mapeo y validación
 
-El modelo puede utilizarse con rest_hydratador para asegurarse que siempre se retorna un objeto que respeta la documentación. Para esto se le entrega la especificación y el recordset de la base de datos que desea validarse. Además se pueden agregar reglas al modelo para mapear y trasnformar los campos.
+El modelo puede utilizarse con rest_hidratador para asegurarse que siempre se retorna un objeto que respeta la documentación. Para esto se le entrega la especificación y el recordset de la base de datos que desea validarse. Además se pueden agregar reglas al modelo para mapear y transformar los campos.
 
 ```php
  rest_hidratador::hidratar([Modelo], $recorset_bd);
