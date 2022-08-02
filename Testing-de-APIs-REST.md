@@ -4,9 +4,9 @@ El testeo automatizado se basa en la librería PHPUnit. Cada operación que dese
 
 Por otro lado, es necesario cierto conocimiento de la librería de REST para poder **mockear** los aspectos que no se desean testear (no se desean controlar), y focalizarse en los aspectos del negocio que se requieren probar automatizadamente. Para operaciones más avanzadas se deberá investigar el funcionamiento de la librería y crear mocks propios para reemplazar las dependencias que se requieran.
 
-##Estructura
+## Estructura
 
-###Instalación recomendada
+### Instalación recomendada
 
 Se recomienda instalar [PHPUnit](http://phpunit.de) globalmente de la siguiente manera (linux):
 
@@ -19,7 +19,7 @@ wget https://phar.phpunit.de/phpunit.phar
 chmod +x phpunit.phar
 mv phpunit.phar /usr/local/bin/phpunit
 ```
-###Ejecutar Tests
+### Ejecutar Tests
 
 Para correr los tests se debe ejecutar por medio de un archivo de configuración que se encargar de cargar los autoloads y la librería.
 
@@ -27,7 +27,7 @@ Para correr los tests se debe ejecutar por medio de un archivo de configuración
 phpunit -c test/php-unit.xml 
 ```
 
-###Convenciones
+### Convenciones
 
  * Crear la carpeta _test_ a la altura de _php_, de forma tal que sea **gemela** de _php_ (es decir, imite la estructura de dicha carpeta).
  * Crear los archivos _bootstrap_test.php_ y _php-unit.xml_ en la carpeta _/test_ para inicializar los tests.
