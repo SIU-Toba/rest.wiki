@@ -1,8 +1,8 @@
-#Documentación de APIs REST
+# Documentación de APIs REST
 
 La documentación se genera en base a los annotations del código y el método `_get_modelos()` de cada clase. Los modelos se utilizan para definir tipos de datos compuestos (`Persona`, `Docente`, `Recibo`, etc.) y luego pueden referenciarse desde las anotaciones de cada método. Por ejemplo, para indicar que el método `get_list()` de la clase `recurso_personas` retorna una lista de `Persona`, o para indicar el formato del objeto que espera el método `post_list()` es una `Persona`.
 
-##Anotaciones de los métodos
+## Anotaciones de los métodos
 
 A continuación se muestra un método anotado de ejemplo y se detallan los tipos de anotaciones y su función:
 
@@ -30,7 +30,7 @@ A continuación se muestra un método anotado de ejemplo y se detallan los tipos
 
 ```
 
-###Parámetros
+### Parámetros
 Hay 3 tipos de parámetros en una API.
 
  * **Identificador de recursos**: es el que aparece en la URL de la API. Por ejemplo `GET /personas/{id_persona}`. El valor del mismo se obtiene del **nombre del parámetro en el propio código php**. En el caso mencionado, la declaración sería `recurso_personas::get($id_persona) {}`.
@@ -39,13 +39,13 @@ Hay 3 tipos de parámetros en una API.
 
  * **Parámetros del cuerpo del mensaje (body)**: son aquellos enviados con formato json en el cuerpo del mensaje. Generalmente son del tipo de algún modelo (objeto) y se representan con la anotación `@param_body $[nombre] [Modelo|tipo] [descripcion]`
 
-##Otros
+## Otros
 
  * **@notes** se utiliza para documentar comentarios destinados a los consumidores de la API
  * **@summary** una descripción breve que se muestra en el listado global de lo métodos junto a cada uno.
  * **@responses** se utiliza para indicar los distintos estados y descripciones de la respuesta. Ademas se puede indicar el tipo de la respuesta. Puede ser un tipo simple, o si es un arreglo (el formato de Swagger es: `array {"$ref":"[ID_Modelo]"}`)
 
-##Modelos
+## Modelos
 
 Para proveer modelos las clases tienen que implementar _\rest\lib\modelable_ (extender de dicha clase es opcional, solo se provee a fines documentativos). La misma tiene solo un metodo `_get_modelos()` que debe retornar un arreglo de los modelos de la clase. El id de cada uno es la llave del arreglo, y con el mismo se deben referenciar desde las anotaciones.
 
@@ -54,7 +54,7 @@ El modelo se construye con los campos del lado izquierdo, y pueden contener un a
 Los tipos de datos y campos posibles estan definidos en la [documentación de swagger](https://github.com/wordnik/swagger-core/wiki/Datatypes), y la librería solo los convierte a JSON, salvo que estén reservados.
 
 
-##Funcion de mapeo y validación
+## Funcion de mapeo y validación
 
 El modelo puede utilizarse con rest_hidratador para asegurarse que siempre se retorna un objeto que respeta la documentación. Para esto se le entrega la especificación y el recordset de la base de datos que desea validarse. Además se pueden agregar reglas al modelo para mapear y transformar los campos.
 
@@ -68,7 +68,7 @@ Los campos reservados son
  * `_id`: la fila que no se debe repetir, se usa al agrupar filas con el mismo id, se agrupan segun las columas `_agrupado`.
  * `_agrupado`: si la columna tiene este atributo se agrupan los valores de la misma entre filas que compartan la columna `_id`.
 
-##Ejemplos
+## Ejemplos
 		
 ```php
 'Curso' => array(
